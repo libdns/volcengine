@@ -1,11 +1,27 @@
 package volcengine
 
 import (
+	"encoding/json"
 	"errors"
 	"testing"
 
 	"github.com/libdns/libdns"
 )
+
+func TestVolcZonesListResult_AutoRenewBool(t *testing.T) {
+	// ListZones returns AutoRenew as a JSON boolean.
+	raw := []byte(`{"Result":{"Total":1,"Zones":[{"ZID":123,"ZoneName":"example.com","AutoRenew":false}]}}`)
+	var res volcZonesListResult
+	if err := json.Unmarshal(raw, &res); err != nil {
+		t.Fatalf("unmarshal ListZones result: %v", err)
+	}
+	if len(res.Result.Zones) != 1 {
+		t.Fatalf("expected 1 zone, got %d", len(res.Result.Zones))
+	}
+	if res.Result.Zones[0].ZID != 123 || res.Result.Zones[0].ZoneName != "example.com" || res.Result.Zones[0].AutoRenew {
+		t.Fatalf("unexpected zone: %+v", res.Result.Zones[0])
+	}
+}
 
 func Test_volcDomainRecordWithZone(t *testing.T) {
 	type testCase struct {

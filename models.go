@@ -143,7 +143,7 @@ type volcZoneInfo struct {
 	IsSubDomain       bool          `json:"IsSubDomain,omitempty"`
 	ProjectName       string        `json:"ProjectName,omitempty"`
 	Tags              []volcZoneTag `json:"Tags,omitempty"`
-	AutoRenew         string        `json:"AutoRenew,omitempty"`
+	AutoRenew         bool          `json:"AutoRenew,omitempty"`
 }
 
 type volcZonesResult struct {
